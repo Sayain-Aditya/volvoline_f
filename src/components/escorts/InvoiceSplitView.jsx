@@ -145,7 +145,11 @@ export default function InvoiceSplitView({ initialData } = {}) {
         setData({ ...base, ...rest,
           seller: { ...base.seller, ...rest.seller },
           buyer: { ...base.buyer, ...rest.buyer },
-          bank: { ...base.bank, ...rest.bank },
+          bank: {
+            name: rest.bank?.name || base.bank.name,
+            account: rest.bank?.account || base.bank.account,
+            ifsc: rest.bank?.ifsc || base.bank.ifsc,
+          },
           terms: rest.terms || base.terms,
           packing: rest.packing ?? 0,
           serviceCharges: rest.serviceCharges ?? 0,
