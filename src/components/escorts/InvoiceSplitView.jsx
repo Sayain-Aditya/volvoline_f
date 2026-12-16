@@ -146,6 +146,9 @@ export default function InvoiceSplitView({ initialData } = {}) {
           seller: { ...base.seller, ...rest.seller },
           buyer: { ...base.buyer, ...rest.buyer },
           bank: { ...base.bank, ...rest.bank },
+          terms: rest.terms || base.terms,
+          packing: rest.packing ?? 0,
+          serviceCharges: rest.serviceCharges ?? 0,
           items: (rest.items||[]).map((it,i) => ({ id:i+1, code:"", disc:0, unit:"EA", ...it })),
         });
         setDocId(_id); docIdRef.current = _id; skipNextAutosave.current = true;
