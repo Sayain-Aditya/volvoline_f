@@ -53,7 +53,7 @@ const buildInitial = (invoiceNo="") => ({
     account: "000000441016179887",
     ifsc: "SBIN0017640",
   },
-  terms: "1) Interest @24% p.a. will be charged if bill is not paid within 7 days.\n2) Our responsibility ceases once goods have left our showroom/godown.\n3) Goods once sold will not be taken back or exchanged.\n4) Please check the goods before accepting delivery.\n5) Subject to GORAKHPUR jurisdiction only.",
+  terms: "1) Our responsibility ceases once goods have left our showroom/godown.\n2) Goods once sold will not be taken back or exchanged.\n3) Please check the goods before accepting delivery.\n4) Subject to GORAKHPUR jurisdiction only.",
 });
 
 const inputCls = "w-full rounded-md border border-zinc-300 bg-white px-2.5 py-1.5 text-sm text-zinc-900 outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20";
