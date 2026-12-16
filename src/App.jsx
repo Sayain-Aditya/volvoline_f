@@ -4,6 +4,8 @@ import Dashboard from './pages/Dashboard';
 import NewInvoice from './pages/NewInvoice';
 import EditInvoice from './pages/EditInvoice';
 import Products from './pages/Products';
+import EscortsProducts from './pages/EscortsProducts';
+import EscortsInvoiceSplitView from './components/escorts/InvoiceSplitView';
 import GstInvoiceSplitView from './components/invoice/InvoiceSplitView';
 
 const NAV = [
@@ -16,12 +18,22 @@ const NAV = [
     <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth={1.8} viewBox="0 0 24 24">
       <path strokeLinecap="round" strokeLinejoin="round" d="M20 7H4a2 2 0 00-2 2v6a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2zM16 3H8M12 12v4" />
     </svg>
-  )},
+  ), group: 'Volvoline' },
   { to: '/invoice', label: 'Quotation', icon: (
     <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth={1.8} viewBox="0 0 24 24">
       <path strokeLinecap="round" strokeLinejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
     </svg>
-  )},
+  ), group: 'Volvoline' },
+  { to: '/escorts', label: 'Quotation', icon: (
+    <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth={1.8} viewBox="0 0 24 24">
+      <path strokeLinecap="round" strokeLinejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+    </svg>
+  ), group: 'Escorts' },
+  { to: '/escorts-products', label: 'Products', icon: (
+    <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth={1.8} viewBox="0 0 24 24">
+      <path strokeLinecap="round" strokeLinejoin="round" d="M20 7H4a2 2 0 00-2 2v6a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2zM16 3H8M12 12v4" />
+    </svg>
+  ), group: 'Escorts' },
 ];
 
 const Sidebar = ({ collapsed, setCollapsed }) => {
@@ -44,7 +56,8 @@ const Sidebar = ({ collapsed, setCollapsed }) => {
         </button>
       </div>
       <nav className="flex flex-col gap-1 p-2 flex-1">
-        {NAV.map(({ to, label, icon }) => {
+        {/* Dashboard always first */}
+        {NAV.filter(n => !n.group).map(({ to, label, icon }) => {
           const active = pathname === to;
           return (
             <Link key={to} to={to} title={collapsed ? label : undefined}
@@ -54,6 +67,24 @@ const Sidebar = ({ collapsed, setCollapsed }) => {
             </Link>
           );
         })}
+        {['Volvoline', 'Escorts'].map(group => (
+          <div key={group} className="mt-3">
+            {!collapsed && (
+              <p className="px-3 mb-1 text-[10px] font-bold uppercase tracking-widest text-gray-500">{group}</p>
+            )}
+            {collapsed && <div className="border-t border-gray-700 my-1" />}
+            {NAV.filter(n => n.group === group).map(({ to, label, icon }) => {
+              const active = pathname === to;
+              return (
+                <Link key={to} to={to} title={collapsed ? label : undefined}
+                  className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${active ? 'bg-indigo-600 text-white' : 'text-gray-400 hover:bg-gray-800 hover:text-white'}`}>
+                  {icon}
+                  {!collapsed && <span>{label}</span>}
+                </Link>
+              );
+            })}
+          </div>
+        ))}
       </nav>
       <div className="p-3 border-t border-gray-700">
         {!collapsed && <p className="text-[10px] text-gray-500 text-center">MKS Alliance LLP</p>}
@@ -100,9 +131,9 @@ const Layout = ({ children }) => {
   return (
     <div className="flex h-screen bg-gray-100 print:block print:h-auto">
       <Sidebar collapsed={collapsed} setCollapsed={setCollapsed} />
-      <div className="flex-1 flex flex-col min-w-0 overflow-hidden print:block">
+      <div className="flex-1 flex flex-col min-w-0 overflow-hidden print:block print:overflow-visible">
         <MobileHeader />
-        <div className="flex-1 overflow-y-auto pb-14 md:pb-0">
+        <div className="flex-1 overflow-y-auto pb-14 md:pb-0 print:overflow-visible print:pb-0">
           {children}
         </div>
       </div>
@@ -121,6 +152,9 @@ const App = () => (
         <Route path="/products" element={<Products />} />
         <Route path="/invoice" element={<GstInvoiceSplitView />} />
         <Route path="/invoice/:id" element={<GstInvoiceSplitView />} />
+        <Route path="/escorts" element={<EscortsInvoiceSplitView />} />
+        <Route path="/escorts/:id" element={<EscortsInvoiceSplitView />} />
+        <Route path="/escorts-products" element={<EscortsProducts />} />
 
       </Routes>
     </Layout>
